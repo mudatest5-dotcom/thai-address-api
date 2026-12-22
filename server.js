@@ -196,7 +196,7 @@ const server = http.createServer(async (req, res) => {
     let payload;
     try {
       const raw = await readBody(req);
-      payload = JSON.parse(raw || '{}');
+      payload = JSON.parse((raw || '{}').replace(/^\uFEFF/, '')); // tolerate UTF-8 BOM
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: 'invalid JSON body' });
     }
