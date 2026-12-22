@@ -1,0 +1,17 @@
+# Render Blueprint: สร้าง web service จาก repo นี้
+services:
+  - type: web
+    name: thai-address-api
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: PAYMENT_MODE
+        value: x402
+      - key: PAY_TO
+        value: 0x0c5a40f61f97b1230f4b87f13f13c2c4e1cca535
+      - key: PRICE_USDT
+        value: "0.02"
+      - key: PORT
+        value: 10000

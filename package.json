@@ -1,0 +1,16 @@
+{
+  "name": "thai-address-api",
+  "version": "1.1.0",
+  "description": "Micro API: Thai address normalizer (messy Thai address -> standard JSON), paid per call in USDT via x402",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "test:x402": "node test-x402.js",
+    "test:http-x402": "node test-http-x402.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
