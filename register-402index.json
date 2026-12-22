@@ -6,7 +6,7 @@
   "category": "data/address",
   "http_method": "POST",
   "probe_body": "{\"address\":\"123/45 Soi Sukhumvit 21 Khlong Toei Nuea Watthana Bangkok 10110\"}",
-  "price_usd": 0.7,
+  "price_usd": 0.005,
   "payment_asset": "USDT",
   "payment_network": "eip155:56",
   "provider": "Money Finder"

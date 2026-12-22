@@ -8,7 +8,7 @@ const FACILITATOR = process.env.FACILITATOR_URL || 'https://facilitator.payai.ne
 const MAX_TIMEOUT = 60; // discovery bots timeout on long windows (agentic.market thread advice)
 
 function usdtToAtomic(decimal) {
-  const s = String(decimal || '0.02').trim();
+  const s = String(decimal || '0.005').trim();
   if (!/^\d+(\.\d{1,18})?$/.test(s)) throw new Error('PRICE_USDT must be a positive decimal (max 18 digits)');
   const [intPart, fracPart = ''] = s.split('.');
   const atomic = BigInt(intPart + fracPart.padEnd(18, '0'));

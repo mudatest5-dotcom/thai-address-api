@@ -10,7 +10,7 @@ const MAX_BODY = 1 * 1024 * 1024; // 1 MB
 // รับเงิน: free (ทดสอบ) หรือ x402 (USDT บน BSC จ่ายต่อ call อัตโนมัติ)
 const PAYMENT_MODE = process.env.PAYMENT_MODE || 'free';
 const PAY_TO = process.env.PAY_TO || '';
-const PRICE_USDT = process.env.PRICE_USDT || '0.02';
+const PRICE_USDT = process.env.PRICE_USDT || '0.005';
 const PUBLIC_URL = process.env.PUBLIC_URL || '';
 const VALID_EVM = /^0x[0-9a-fA-F]{40}$/;
 
@@ -139,7 +139,7 @@ const server = http.createServer(async (req, res) => {
           method: 'POST',
           description: 'Normalize a raw Thai address; returns structured JSON fields + confidence',
           price: { amount, asset: x402.USDT_BSC, network: x402.NETWORK, symbol: 'USDT', perCall: true },
-          priceUsd: '0.70',
+          priceUsd: PRICE_USDT, // USDT ~ 1 USD
           payTo: PAY_TO,
           accepts: [{
             scheme: 'exact',
