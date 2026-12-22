@@ -5,7 +5,7 @@
 const USDT_BSC = '0x55d398326f99059fF775485246999027B3197955'; // 18 decimals, Permit2
 const NETWORK = 'eip155:56';
 const FACILITATOR = process.env.FACILITATOR_URL || 'https://facilitator.payai.network';
-const MAX_TIMEOUT = 300;
+const MAX_TIMEOUT = 60; // discovery bots timeout on long windows (agentic.market thread advice)
 
 function usdtToAtomic(decimal) {
   const s = String(decimal || '0.02').trim();

@@ -1,0 +1,13 @@
+{
+  "url": "https://thai-address-api-production.up.railway.app/normalize",
+  "name": "Thai Address Normalizer",
+  "protocol": "x402",
+  "description": "Normalize raw Thai postal addresses into structured JSON: house, moo, soi, road, subdistrict, district, province, postcode + confidence. Pay per call in USDT on BSC.",
+  "category": "data/address",
+  "http_method": "POST",
+  "probe_body": "{\"address\":\"123/45 Soi Sukhumvit 21 Khlong Toei Nuea Watthana Bangkok 10110\"}",
+  "price_usd": 0.7,
+  "payment_asset": "USDT",
+  "payment_network": "eip155:56",
+  "provider": "Money Finder"
+}

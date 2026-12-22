@@ -84,6 +84,114 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // Discovery surfaces สำหรับ indexer (Agentic.Market / CDP Bazaar / 402index)
+  if (req.method === 'GET' && url.pathname === '/openapi.json') {
+    const base = PUBLIC_URL || 'https://thai-address-api-production.up.railway.app';
+    return sendJson(res, 200, {
+      openapi: '3.0.3',
+      info: {
+        title: 'Thai Address Normalizer API',
+        version: '1.1.0',
+        description: 'Normalize raw Thai postal addresses into structured JSON: house, moo, soi, road, subdistrict, district, province, postcode + confidence. Pay per call in USDT on BSC via x402.',
+      },
+      servers: [{ url: base }],
+      paths: {
+        '/normalize': {
+          post: {
+            summary: 'Normalize a raw Thai address (x402: ' + PRICE_USDT + ' USDT per call)',
+            operationId: 'normalizeAddress',
+            requestBody: {
+              required: true,
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: { address: { type: 'string', description: 'Raw Thai address text (messy or formatted, Thai or mixed)' } },
+                  },
+                },
+              },
+            },
+            responses: {
+              '200': { description: 'Normalized address JSON with confidence score' },
+              '402': { description: 'Payment required: ' + PRICE_USDT + ' USDT on BSC (x402 exact/permit2)' },
+            },
+          },
+        },
+        '/payment-info': { get: { summary: 'Price, asset and payTo address', operationId: 'paymentInfo', responses: { '200': { description: 'Payment requirements' } } } },
+        '/health': { get: { summary: 'Service health', operationId: 'health', responses: { '200': { description: 'OK' } } } },
+      },
+    });
+  }
+
+  if (req.method === 'GET' && url.pathname === '/.well-known/x402') {
+    const base = PUBLIC_URL || 'https://thai-address-api-production.up.railway.app';
+    const amount = x402.usdtToAtomic(PRICE_USDT);
+    return sendJson(res, 200, {
+      x402Version: 2,
+      name: 'Thai Address Normalizer',
+      description: 'Normalize raw Thai postal addresses into structured JSON: house, moo, soi, road, subdistrict, district, province, postcode + confidence.',
+      apiBase: base,
+      network: x402.NETWORK,
+      facilitator: x402.FACILITATOR,
+      services: [
+        {
+          name: '/normalize',
+          method: 'POST',
+          description: 'Normalize a raw Thai address; returns structured JSON fields + confidence',
+          price: { amount, asset: x402.USDT_BSC, network: x402.NETWORK, symbol: 'USDT', perCall: true },
+          priceUsd: '0.70',
+          payTo: PAY_TO,
+          accepts: [{
+            scheme: 'exact',
+            network: x402.NETWORK,
+            amount,
+            asset: x402.USDT_BSC,
+            payTo: PAY_TO,
+            maxTimeoutSeconds: 60,
+            extra: { assetTransferMethod: 'permit2' },
+          }],
+          inputSchema: {
+            type: 'object',
+            properties: { address: { type: 'string', description: 'Raw Thai address text' } },
+            required: ['address'],
+          },
+          outputSchema: {
+            type: 'object',
+            properties: {
+              ok: { type: 'boolean' },
+              result: {
+                type: 'object',
+                properties: {
+                  house: { type: 'string' },
+                  moo: { type: 'string' },
+                  soi: { type: 'string' },
+                  road: { type: 'string' },
+                  subdistrict: { type: 'string' },
+                  district: { type: 'string' },
+                  province: { type: 'string' },
+                  postcode: { type: 'string' },
+                  full: { type: 'string' },
+                  confidence: { type: 'number' },
+                },
+              },
+            },
+          },
+        },
+      ],
+      agenticMarketService: {
+        name: 'Thai Address Normalizer',
+        category: 'data/address',
+        providerUrl: 'https://github.com/mudatest5-dotcom/thai-address-api',
+        integrationType: 'api',
+      },
+      endpoints: {
+        openapi: base + '/openapi.json',
+        paymentInfo: base + '/payment-info',
+        health: base + '/health',
+      },
+    });
+  }
+
   if (req.method === 'POST' && url.pathname === '/normalize') {
     let payload;
     try {
